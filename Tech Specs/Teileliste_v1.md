@@ -2,7 +2,7 @@
 
 Die Links sind *keine* affiliate links. Nachdem AZ-Delivery leider Konkurs angemeldet hat, stammen alle Links von Amazon.
 
-- **ESP8266 Mini NodeMcu**: bei [Amazon](https://www.amazon.de//dp/B0C3LTYZDN).
+- **ESP8266 Mini NodeMcu**: bei [Amazon](https://www.amazon.de/dp/B0DBZNYDWT).
 - **LED Panel 16x16**: bei [Amazon](https://www.amazon.de/dp/B0DQSLL8P5).
 - **USB-C-Buchsen** bei [Amazon](https://www.amazon.de/dp/B0CWNW6686).
 - **USB-C-Anschlusskabel** bei  [Amazon](https://www.amazon.de/dp/B0CWNW6686).
