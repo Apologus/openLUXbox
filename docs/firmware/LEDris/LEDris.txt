@@ -3,10 +3,10 @@ LEDris
 Eine kooperative Tetris-Variante auf der openLUXbox.
 
 Bedienung
-- D5 (links): Stein nach links bewegen
-- D2 (rechts): Stein nach rechts bewegen
-- D6 (oben): Stein drehen
-- D1 (unten): Fallgeschwindigkeit vorübergehend verringern
+- gelb: Stein nach links bewegen
+- grün: Stein nach rechts bewegen
+- blau: Stein drehen
+- weiß: Fallgeschwindigkeit vorübergehend verringern
 
 Punkte und Schwierigkeit
 Vollständige Reihen werden blinkend gelöscht. Dafür gibt es Punkte: 100, 300, 500 oder 800 – je nachdem, wie viele Reihen gleichzeitig entfernt werden. Die Punkte werden mit dem aktuellen Level multipliziert.

@@ -1,5 +1,7 @@
 # openLUXbox
+
 ## DIY-Open-Source-Coop-**Spielekonsole**
+
 ### Bauanleitung, 3D-Dateien, Dokumentation
 
 *openLUXbox ist eine offene DIY-Spielekonsole für unter 40€ – gebaut zum Spielen, gedacht zum Weitermachen.*
@@ -11,4 +13,3 @@ Die Hardware besteht aus einer LED-Matrix (WS2812b, 16x16 LEDs), einem ESP8266, 
 Sämtliche Dokumente (Bauanleitung, Dokumentation, 3D-Druckdateien, Anleitung zum Programmieren) stehen frei zur Verfügung.
 
 Die Zahl der Spiele wächst stetig. Diese können über einen Webflasher direkt aufgespielt werden. Das Besondere ist, dass diese Spiele per *Vibe Coding* entstanden sind. Das heißt, die Beschreibung der gewünschten Spielefunktion wurde durch KI in Arduino-Code umgesetzt. Dadurch sind nur rudimentäre Programmierkenntnisse notwendig, um **eigene Spiele** zu erstellen.
-

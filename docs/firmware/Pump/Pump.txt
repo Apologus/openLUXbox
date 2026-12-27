@@ -1,0 +1,4 @@
+Pump!
+Pumpt so schnell Ihr könnt, um gemeinsam den Ballon zum Platzen zu bringen, während dieser kontinuierlich Druck verliert!
+Es dürfen immer nur die pumpen, vor deren Button der Pumpdruck angezeigt wird, sonst gelangt gar keine Luft in den Ballon.
+Punkte gibt es für jeden geplatzten Ballon abhängig von der Zeit, die Ihr dafür gebraucht habt (max. 50 pro Ballon).
