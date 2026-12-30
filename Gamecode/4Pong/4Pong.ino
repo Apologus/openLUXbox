@@ -1,5 +1,5 @@
 // NodeMCU 1.0 (ESP-12E Module)
-// 4Pong - openLUXbox
+// Name: 4 Pong
 
 #include <FastLED.h>
 #include <ESP8266WiFi.h>

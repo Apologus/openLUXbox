@@ -1,6 +1,6 @@
 // =============================================================================
 // Board: NodeMCU 1.0 (ESP-12E Module)
-// Projekt: openLUXbox - Shining
+// Name: Shining
 // =============================================================================
 
 #include <FastLED.h>
@@ -50,7 +50,7 @@ const uint32_t SHOT_MOVE_INTERVAL_MS    = 30;   // Geschoss-Geschwindigkeit
 const uint32_t FREEZE_DURATION_MS       = 1000; // 1 Sekunde Einfrierzeit bei Treffer
 
 // Cluster-Wachstum
-const uint32_t CLUSTER_INIT_INTERVAL_MS = 1500; // Start: 1 Punkt pro 2 Sekunden
+const uint32_t CLUSTER_INIT_INTERVAL_MS = 1500; // Start: 1 Punkt pro 1,5 Sekunden
 const uint32_t CLUSTER_SPEEDUP_TIME_MS  = 10000;// Alle 10 Sekunden...
 const uint32_t CLUSTER_INTERVAL_DEC_MS  = 50;   // ...um 0,05 Sek (50ms) schneller
 const uint32_t CLUSTER_MIN_INTERVAL_MS  = 150;  // Minimale Wachstumszeit
@@ -176,6 +176,8 @@ uint32_t lastClusterAddTime   = 0;
 uint32_t currentClusterRate   = CLUSTER_INIT_INTERVAL_MS;
 uint32_t lastSpeedupTime      = 0;
 uint32_t gameOverTimer        = 0;
+int8_t   gameOverX            = 7;
+int8_t   gameOverY            = 7;
 
 // 3x5 Pixel Font für Zahlen 0-9
 const uint8_t DIGITS_3x5[10][5] = {
@@ -368,42 +370,76 @@ void respawnCenterCluster() {
   lastClusterAddTime = millis();
 }
 
-// Spektakuläre Farbexplosion bei Game Over
+// Spektakuläre Farbexplosion ausgehend vom Game-Over-Punkt am Rand
 void triggerGameOverExplosion() {
-  float maxRadius = 14.0f;
-  
-  // 1. Schockwelle expandiert
-  for (float r = 0.5f; r <= maxRadius; r += 0.85f) {
+  // 1. Innehalten & den verursachenden Randpunkt deutlich hervorheben (ca. 1,2 Sek.)
+  for (uint8_t b = 0; b < 12; b++) {
+    FastLED.clear();
+
+    // Restliches Spielfeld gedimmt anzeigen, damit der Kontext erhalten bleibt
+    renderCluster();
+    renderCannons();
+    for (uint16_t i = 0; i < NUM_LEDS; i++) {
+      leds[i].nscale8(70); // Stark abdunkeln
+    }
+
+    // Bereich direkt um den Game-Over-Punkt hervorheben
+    CRGB highlightCol = (b % 2 == 0) ? CRGB(255, 255, 255) : CRGB(255, 0, 0);
+    CRGB haloCol      = (b % 2 == 0) ? CRGB(255, 0, 0)     : CRGB(80, 0, 0);
+
+    for (int8_t dx = -1; dx <= 1; dx++) {
+      for (int8_t dy = -1; dy <= 1; dy++) {
+        int8_t nx = gameOverX + dx;
+        int8_t ny = gameOverY + dy;
+        if (nx >= 0 && nx < MATRIX_WIDTH && ny >= 0 && ny < MATRIX_HEIGHT) {
+          if (dx == 0 && dy == 0) {
+            leds[shining_xy(nx, ny)] = highlightCol;
+          } else {
+            leds[shining_xy(nx, ny)] = haloCol;
+          }
+        }
+      }
+    }
+
+    FastLED.show();
+    delay(100);
+  }
+
+  // 2. Schockwelle expandiert vom Game-Over-Punkt aus über das gesamte Feld
+  float maxRadius = 22.0f; // Reicht bis in die gegenüberliegende Ecke
+
+  for (float r = 0.5f; r <= maxRadius; r += 0.9f) {
     FastLED.clear();
     for (int8_t x = 0; x < MATRIX_WIDTH; x++) {
       for (int8_t y = 0; y < MATRIX_HEIGHT; y++) {
-        float dx = x - 7.5f;
-        float dy = y - 7.5f;
+        float dx = x - (float)gameOverX;
+        float dy = y - (float)gameOverY;
         float dist = sqrt(dx * dx + dy * dy);
         float diff = fabs(dist - r);
 
-        if (diff < 1.6f) {
-          float intensity = 1.0f - (diff / 1.6f);
-          // Farbverlauf anhand von Winkel und Radius
+        if (diff < 1.8f) {
+          float intensity = 1.0f - (diff / 1.8f);
           float angle = atan2(dy, dx) + 3.14159f; // 0 .. 2*PI
           uint8_t colorIdx = (uint8_t)(angle / (3.14159f * 0.5f)) % 4;
           CRGB col = BUTTON_COLORS[colorIdx];
-          
+
           leds[shining_xy(x, y)] = CRGB(col.r * intensity, col.g * intensity, col.b * intensity);
         }
       }
     }
+
     // Glitzernde Funken
     for (uint8_t s = 0; s < 5; s++) {
       uint8_t sx = random(MATRIX_WIDTH);
       uint8_t sy = random(MATRIX_HEIGHT);
       leds[shining_xy(sx, sy)] = BUTTON_COLORS[random(4)];
     }
+
     FastLED.show();
     delay(28);
   }
 
-  // 2. Sanftes Ausglimmen / Verglühen
+  // 3. Sanftes Ausglimmen / Verglühen
   for (int fade = 0; fade < 12; fade++) {
     for (uint16_t i = 0; i < NUM_LEDS; i++) {
       leds[i].nscale8(180);
@@ -482,7 +518,7 @@ void updateGame() {
     bool ok = addClusterPoint(-1); // Beliebige Farbe
     lastClusterAddTime = now;
     if (!ok) {
-      // Rand erreicht -> Farbexplosion & Game Over
+      // Rand erreicht -> Innehalten, hervorheben & Explosion
       triggerGameOverExplosion();
       currentState = STATE_GAMEOVER;
       gameOverTimer = millis();
@@ -671,16 +707,17 @@ bool addClusterPoint(int8_t reqColor) {
 
   // Zufälligen Kandidaten auswählen
   Cand chosen = candidates[random(candCount)];
-
-  // Game-Over-Bedingung: Wenn ein Punkt auf einer Außenlinie erscheint
-  if (chosen.x == 0 || chosen.x == 15 || chosen.y == 0 || chosen.y == 15) {
-    return false;
-  }
-
   uint8_t cColor = (reqColor >= 0) ? reqColor : random(4);
 
   grid[chosen.x][chosen.y] = cColor;
   cluster[clusterCount++] = { chosen.x, chosen.y, cColor };
+
+  // Game-Over-Bedingung: Wenn ein Punkt auf einer Außenlinie erscheint
+  if (chosen.x == 0 || chosen.x == 15 || chosen.y == 0 || chosen.y == 15) {
+    gameOverX = chosen.x;
+    gameOverY = chosen.y;
+    return false;
+  }
 
   return true;
 }

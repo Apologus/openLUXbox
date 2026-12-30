@@ -1,4 +1,5 @@
 // NodeMCU 1.0 (ESP-12E Module)
+// Name: Frog
 #include <FastLED.h>
 #include <ESP8266WiFi.h>
 #include "olb_init_v1.h"

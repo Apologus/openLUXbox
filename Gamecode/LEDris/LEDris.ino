@@ -1,5 +1,5 @@
 // Arduino IDE Board: "NodeMCU 1.0 (ESP-12E Module)"
-// oLb – Team Tetris
+// Name: LEDris
 //
 // Vier Spieler teilen sich einen Tetris-Stein:
 //   D5 / gelb / links   = nach links
@@ -24,7 +24,7 @@
 
 // ----------------------------- Defines ---------------------------------
 
-#define DATA_PIN      D4
+#define DATA_PIN      D2
 #define LED_TYPE      WS2812B
 #define COLOR_ORDER   GRB
 

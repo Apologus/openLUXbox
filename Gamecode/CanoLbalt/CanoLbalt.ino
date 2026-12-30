@@ -1,5 +1,5 @@
 // NodeMCU 1.0 (ESP-12E Module) - Board: "NodeMCU 1.0 (ESP-12E Module)"
-// CanoLbalt - Co-op Runner gemäß GSD 
+// Name: CanoLbalt
 
 #include <user_interface.h>
 #include <FastLED.h>

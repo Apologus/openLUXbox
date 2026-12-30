@@ -1,5 +1,6 @@
 // Treiber: "NodeMCU 1.0 (ESP-12E Module)"
-// openLUXbox - Pump! (kooperatives Spiel, 1-4 Spieler)
+// Name: Pump!
+
 
 // ===================== INCLUDES =====================
 #include <FastLED.h>

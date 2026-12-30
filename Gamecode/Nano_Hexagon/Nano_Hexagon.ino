@@ -1,4 +1,5 @@
 // Treiber: "NodeMCU 1.0 (ESP-12E Module)"
+// Name: Nano Hexagon
 /*****************************************************
  * NANO HEXAGON
  * openLUXbox 16x16 Matrix
