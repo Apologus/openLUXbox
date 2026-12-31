@@ -1,0 +1,6 @@
+oLb Collection
+Alle 11 Spiele in einem einzigen Image!
+Bedienung:
+- grün/gelb = Auswahl
+- weiß/blau = Start des Spiels
+- in einem Spiel jederzeit: alle 4 Buttons für 4 Sek. = zurück zum Menü

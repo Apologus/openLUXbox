@@ -1,0 +1,15 @@
+{
+  "name": "oLb Collection",
+  "version": "1.0",
+  "builds": [
+    {
+      "chipFamily": "ESP8266",
+      "parts": [
+        {
+          "path": "oLb_collection.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
